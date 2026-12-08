@@ -52,10 +52,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		}, {
 			mode = { "n" },
 		})
-		map("<leader>lI", "<cmd>checkhealth vim.lsp<cr>", "[I]nfo")
 		map("<leader>la", vim.lsp.buf.code_action, "Code [A]ction", { "n", "x" })
 		map("<leader>lD", builtin.lsp_type_definitions, "Type [D]efinition")
+		map("<leader>lf", vim.lsp.buf.format, "[F]ormat")
 		map("<leader>lh", vim.lsp.buf.signature_help, "Signature [H]elp")
+		map("<leader>lI", "<cmd>checkhealth vim.lsp<cr>", "[I]nfo")
 		map("<leader>li", builtin.lsp_implementations, "[I]mplementations")
 		map("<leader>lr", vim.lsp.buf.rename, "[R]ename symbol")
 		map("<leader>lR", vim.lsp.buf.references, "[R]eferences")
@@ -143,6 +144,8 @@ local servers = {
 		settings = {
 			gopls = {
 				hints = {
+					assignVariableTypes = true,
+					compositeLiteralFields = true,
 					parameterNames = true,
 					functionTypeParameters = true,
 					rangeVariableTypes = true,
@@ -163,14 +166,7 @@ local servers = {
 			".git",
 		},
 		init_options = {
-			command = {
-				"golangci-lint",
-				"run",
-				"--output.json.path",
-				"stdout",
-				"--show-stats=false",
-				"--issues-exit-code=1",
-			},
+			command = { "golangci-lint", "run", "--output.text.path=", "--output.tab.path=", "--output.html.path=", "--output.checkstyle.path=", "--output.junit-xml.path=", "--output.teamcity.path=", "--output.sarif.path=", "--show-stats=false", "--output.json.path=stdout" }
 		},
 	},
 	rust_analyzer = {

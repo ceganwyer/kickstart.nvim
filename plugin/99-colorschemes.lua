@@ -25,12 +25,15 @@ require("darkvoid").setup({
 		removed = "#ef6c78",
 
 		-- Popup menu
-		pmenu_bg = "#000000",
+		pmenu_bg = "#1a1a1a",
+
+		-- EndOfBuffer color
+		eob = "#404040",
 
 		-- LSP diagnostics
 		error = "#ff3102",
 		warning = "#f1ff10",
-		hint = "#75f481",
+		hint = "#33ff66",
 		info = "#24a2ff",
 	},
 })
